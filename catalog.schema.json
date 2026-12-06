@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lingxi Showcase Catalog",
+  "type": "object",
+  "required": ["format", "version", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "lingxi-showcase-catalog" },
+    "version": { "const": 1 },
+    "items": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": { "$ref": "#/$defs/item" }
+    }
+  },
+  "$defs": {
+    "stableId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,119}$" },
+    "item": {
+      "type": "object",
+      "required": ["id", "title", "author"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/stableId" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "author": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "category": {
+          "enum": ["general", "storyboard", "character", "video", "workflow", "viral", "featured-canvas", "commercial", "tutorial", "honor-of-kings", "film", "animation-game", "education-life"]
+        },
+        "sourceUrl": { "type": "string", "pattern": "^https://", "maxLength": 500 },
+        "cover": { "$ref": "#/$defs/imageAttachment" },
+        "video": { "$ref": "#/$defs/videoAttachment" },
+        "canvas": { "$ref": "#/$defs/graph" },
+        "canvasPackage": {
+          "allOf": [
+            { "$ref": "#/$defs/releaseAttachment" },
+            { "properties": { "assetName": { "pattern": "\\.(json|zip)$" }, "sizeBytes": { "maximum": 268435456 } } }
+          ]
+        }
+      },
+      "not": { "required": ["canvas", "canvasPackage"] },
+      "anyOf": [
+        { "required": ["cover"] },
+        { "required": ["video"] },
+        { "required": ["canvas"] },
+        { "required": ["canvasPackage"] }
+      ]
+    },
+    "releaseAttachment": {
+      "type": "object",
+      "required": ["releaseTag", "assetName", "sizeBytes", "sha256"],
+      "properties": {
+        "releaseTag": { "type": "string", "minLength": 1 },
+        "assetName": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+        "sizeBytes": { "type": "integer", "minimum": 1, "exclusiveMaximum": 2147483648 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "imageAttachment": {
+      "allOf": [
+        { "$ref": "#/$defs/releaseAttachment" },
+        { "properties": { "assetName": { "pattern": "\\.(jpg|jpeg|png|webp|gif)$" } } }
+      ]
+    },
+    "videoAttachment": {
+      "allOf": [
+        { "$ref": "#/$defs/releaseAttachment" },
+        { "properties": { "assetName": { "pattern": "\\.(mp4|webm|mov)$" } } }
+      ]
+    },
+    "graph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nodes"],
+      "properties": {
+        "assets": {
+          "type": "object",
+          "maxProperties": 32,
+          "propertyNames": { "$ref": "#/$defs/stableId" },
+          "additionalProperties": {
+            "allOf": [
+              { "$ref": "#/$defs/releaseAttachment" },
+              {
+                "required": ["kind"],
+                "properties": { "kind": { "enum": ["image", "video", "audio"] } }
+              }
+            ]
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "items": {
+            "type": "object",
+            "required": ["id", "type", "width", "height"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/stableId" },
+              "type": { "enum": ["text", "image", "video", "audio"] },
+              "title": { "type": "string", "maxLength": 120 },
+              "position": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "x": { "type": "number", "minimum": -1000000, "maximum": 1000000 },
+                  "y": { "type": "number", "minimum": -1000000, "maximum": 1000000 }
+                }
+              },
+              "width": { "type": "number", "minimum": 1, "maximum": 4096 },
+              "height": { "type": "number", "minimum": 1, "maximum": 4096 },
+              "asset": { "$ref": "#/$defs/stableId" },
+              "text": { "type": "string", "maxLength": 20000 },
+              "prompt": { "type": "string", "maxLength": 20000 }
+            },
+            "if": { "properties": { "type": { "const": "text" } } },
+            "then": { "not": { "required": ["asset"] } },
+            "else": { "required": ["asset"], "properties": { "text": { "const": "" } } }
+          }
+        },
+        "connections": {
+          "type": "array",
+          "maxItems": 500,
+          "items": {
+            "type": "object",
+            "required": ["id", "fromNodeId", "toNodeId"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/stableId" },
+              "fromNodeId": { "$ref": "#/$defs/stableId" },
+              "toNodeId": { "$ref": "#/$defs/stableId" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
