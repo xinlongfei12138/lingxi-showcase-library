@@ -1,0 +1,164 @@
+{
+  "format": "lingxi-showcase-catalog",
+  "version": 1,
+  "items": [
+    {
+      "id": "lingxi-fixture-viral",
+      "title": "全网爆款验收样例",
+      "description": "自制的分类、媒体与画布导入样例。",
+      "category": "viral",
+      "author": "Lingxi test fixture",
+      "cover": {
+        "releaseTag": "showcase-fixture-v1",
+        "assetName": "fixture-cover.png",
+        "sizeBytes": 784,
+        "sha256": "0515d43bce69181645a44ddaf3477214d8814809914db1ea42e07c247e57c685"
+      },
+      "video": {
+        "releaseTag": "showcase-fixture-v1",
+        "assetName": "fixture-video.mp4",
+        "sizeBytes": 22068,
+        "sha256": "ead4a5046a085ece858f6ec40a0651a7c2bf60f12eda172a0a297b3f6e9ad0b8"
+      }
+    },
+    {
+      "id": "lingxi-fixture-featured-canvas",
+      "title": "精选画布验收样例",
+      "description": "自制的分类、媒体与画布导入样例。",
+      "category": "featured-canvas",
+      "author": "Lingxi test fixture",
+      "cover": {
+        "releaseTag": "showcase-fixture-v1",
+        "assetName": "fixture-cover.png",
+        "sizeBytes": 784,
+        "sha256": "0515d43bce69181645a44ddaf3477214d8814809914db1ea42e07c247e57c685"
+      },
+      "video": {
+        "releaseTag": "showcase-fixture-v1",
+        "assetName": "fixture-video.mp4",
+        "sizeBytes": 22068,
+        "sha256": "ead4a5046a085ece858f6ec40a0651a7c2bf60f12eda172a0a297b3f6e9ad0b8"
+      },
+      "canvasPackage": {
+        "releaseTag": "showcase-fixture-v1",
+        "assetName": "fixture-canvas.zip",
+        "sizeBytes": 22603,
+        "sha256": "9bc78d1394402f4be84447dc244780ecc4f547b2e561e3de015b24980eebda87"
+      }
+    },
+    {
+      "id": "lingxi-fixture-commercial",
+      "title": "商业广告验收样例",
+      "description": "自制的分类、媒体与画布导入样例。",
+      "category": "commercial",
+      "author": "Lingxi test fixture",
+      "cover": {
+        "releaseTag": "showcase-fixture-v1",
+        "assetName": "fixture-cover.png",
+        "sizeBytes": 784,
+        "sha256": "0515d43bce69181645a44ddaf3477214d8814809914db1ea42e07c247e57c685"
+      },
+      "video": {
+        "releaseTag": "showcase-fixture-v1",
+        "assetName": "fixture-video.mp4",
+        "sizeBytes": 22068,
+        "sha256": "ead4a5046a085ece858f6ec40a0651a7c2bf60f12eda172a0a297b3f6e9ad0b8"
+      }
+    },
+    {
+      "id": "lingxi-fixture-tutorial",
+      "title": "教学教程验收样例",
+      "description": "自制的分类、媒体与画布导入样例。",
+      "category": "tutorial",
+      "author": "Lingxi test fixture",
+      "cover": {
+        "releaseTag": "showcase-fixture-v1",
+        "assetName": "fixture-cover.png",
+        "sizeBytes": 784,
+        "sha256": "0515d43bce69181645a44ddaf3477214d8814809914db1ea42e07c247e57c685"
+      },
+      "video": {
+        "releaseTag": "showcase-fixture-v1",
+        "assetName": "fixture-video.mp4",
+        "sizeBytes": 22068,
+        "sha256": "ead4a5046a085ece858f6ec40a0651a7c2bf60f12eda172a0a297b3f6e9ad0b8"
+      }
+    },
+    {
+      "id": "lingxi-fixture-honor-of-kings",
+      "title": "王者无界剧场计划验收样例",
+      "description": "自制的分类、媒体与画布导入样例。",
+      "category": "honor-of-kings",
+      "author": "Lingxi test fixture",
+      "cover": {
+        "releaseTag": "showcase-fixture-v1",
+        "assetName": "fixture-cover.png",
+        "sizeBytes": 784,
+        "sha256": "0515d43bce69181645a44ddaf3477214d8814809914db1ea42e07c247e57c685"
+      },
+      "video": {
+        "releaseTag": "showcase-fixture-v1",
+        "assetName": "fixture-video.mp4",
+        "sizeBytes": 22068,
+        "sha256": "ead4a5046a085ece858f6ec40a0651a7c2bf60f12eda172a0a297b3f6e9ad0b8"
+      }
+    },
+    {
+      "id": "lingxi-fixture-film",
+      "title": "专业影视验收样例",
+      "description": "自制的分类、媒体与画布导入样例。",
+      "category": "film",
+      "author": "Lingxi test fixture",
+      "cover": {
+        "releaseTag": "showcase-fixture-v1",
+        "assetName": "fixture-cover.png",
+        "sizeBytes": 784,
+        "sha256": "0515d43bce69181645a44ddaf3477214d8814809914db1ea42e07c247e57c685"
+      },
+      "video": {
+        "releaseTag": "showcase-fixture-v1",
+        "assetName": "fixture-video.mp4",
+        "sizeBytes": 22068,
+        "sha256": "ead4a5046a085ece858f6ec40a0651a7c2bf60f12eda172a0a297b3f6e9ad0b8"
+      }
+    },
+    {
+      "id": "lingxi-fixture-animation-game",
+      "title": "动漫游戏验收样例",
+      "description": "自制的分类、媒体与画布导入样例。",
+      "category": "animation-game",
+      "author": "Lingxi test fixture",
+      "cover": {
+        "releaseTag": "showcase-fixture-v1",
+        "assetName": "fixture-cover.png",
+        "sizeBytes": 784,
+        "sha256": "0515d43bce69181645a44ddaf3477214d8814809914db1ea42e07c247e57c685"
+      },
+      "video": {
+        "releaseTag": "showcase-fixture-v1",
+        "assetName": "fixture-video.mp4",
+        "sizeBytes": 22068,
+        "sha256": "ead4a5046a085ece858f6ec40a0651a7c2bf60f12eda172a0a297b3f6e9ad0b8"
+      }
+    },
+    {
+      "id": "lingxi-fixture-education-life",
+      "title": "教育生活验收样例",
+      "description": "自制的分类、媒体与画布导入样例。",
+      "category": "education-life",
+      "author": "Lingxi test fixture",
+      "cover": {
+        "releaseTag": "showcase-fixture-v1",
+        "assetName": "fixture-cover.png",
+        "sizeBytes": 784,
+        "sha256": "0515d43bce69181645a44ddaf3477214d8814809914db1ea42e07c247e57c685"
+      },
+      "video": {
+        "releaseTag": "showcase-fixture-v1",
+        "assetName": "fixture-video.mp4",
+        "sizeBytes": 22068,
+        "sha256": "ead4a5046a085ece858f6ec40a0651a7c2bf60f12eda172a0a297b3f6e9ad0b8"
+      }
+    }
+  ]
+}
